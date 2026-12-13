@@ -20,22 +20,21 @@ if ($primary) {
 ?>
 
 <div class="exhibit resource <?php echo ($isGrid) ? '' : 'media-object'; ?>" style="<?php echo $style; ?>">
-    <!-- Thumbnail -->
-    <?php if ($exhibitImage) : ?>
-        <div class="resource__thumbnail">
-            <?php echo exhibit_builder_link_to_exhibit($exhibit, $exhibitImage, array('class' => 'thumbnail', 'tabindex' => '-1', 'aria-hidden' => 'true')); ?>
-        </div>
-    <?php endif; ?>
+    <!-- Thumbnail and title -->
+    <?php
+    $linkContent = ($exhibitImage) ? '<div class="resource__thumbnail">' . $exhibitImage . '</div>' : '';
+    $linkContent .= '<h' . $headingLevel . ' class="resource__heading">' . $exhibitTitle . '</h' . $headingLevel . '>';
+    echo exhibit_builder_link_to_exhibit($exhibit, $linkContent, array('class' => 'resource__link'));
+    ?>
 
     <!-- Content -->
     <div class="resource__content">
         <?php echo lively_record_tags($exhibit, '', $excludeTag); ?>
-        <!-- Metadata -->
-        <div class="resource__meta <?php echo ($isGrid) ? '' : 'media-object-section'; ?>">
-            <h<?php echo $headingLevel; ?> class="resource__heading"><?php echo exhibit_builder_link_to_exhibit($exhibit); ?></h<?php echo $headingLevel; ?>>
-            <?php if ($description) : ?>
+        <?php if ($description) : ?>
+            <!-- Metadata -->
+            <div class="resource__meta <?php echo ($isGrid) ? '' : 'media-object-section'; ?>">
                 <div class="description <?php echo $truncateDesc; ?>"><?php echo $description; ?></div>
-            <?php endif; ?>
-        </div>
+            </div>
+        <?php endif; ?>
     </div>
 </div>
