@@ -4,7 +4,6 @@
     padding-left: 0;
 
     .resource {
-        display: flex;
         background-color: $color__white;
         border: 1px dashed $color__hr;
         border-radius: 20px 0;
@@ -13,30 +12,25 @@
         top: auto !important;
         width: 100% !important;
         margin-bottom: 16px;
+        grid-template:
+            "tags thumbnail" auto
+            "heading thumbnail" auto
+            "meta thumbnail" 1fr
+            / minmax(0, 1fr) auto;
 
         &::before {
             content: none !important;
         }
 
         &__thumbnail {
-            flex-shrink: 0;
             line-height: 1;
-            margin: 15px 15px 15px auto;
-            order: 1;
+            margin: 15px;
 
             img {
                 height: 100px;
                 object-fit: cover;
                 width: 100px;
             }
-        }
-
-        &__content {
-            padding: 15px;
-        }
-
-        &__meta {
-            padding: 5px 10px;
         }
     }
 }
